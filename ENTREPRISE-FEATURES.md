@@ -4,17 +4,17 @@
 # Mode entreprise : liste des fonctionnalités
 
 Pour les commerciaux. Sert à présenter le mode entreprise et à répondre aux questions en rendez-vous.
-Relevé dans le code de `main` le 2026-11-01. Si ce document et le code se contredisent, c'est le code qui a raison.
+Relevé dans le code le 2026-12-23. Si ce document et le code se contredisent, c'est le code qui a raison.
 
 ---
 
 ## Démarrer
 
 - Créer une organisation en quelques clics, gratuite jusqu'à 5 membres, sans carte bancaire.
-- Assistant de démarrage : premières invitations, première équipe, premier projet.
 - Démo entreprise complète, ouverte sans inscription (organisation fictive « Nova Studio »).
 - Guide entreprise toujours disponible (bouton flottant) : catalogue d'actions (créer un projet, modifier un rôle…), avec un curseur qui fait la démonstration à l'écran.
-- Application en français et en anglais, sur ordinateur et sur mobile.
+- Application en français, en anglais et en croate, sur ordinateur et sur mobile.
+- Une seule barre de navigation à gauche et un bouton « Créer ».
 
 ## Membres et invitations
 
@@ -23,7 +23,7 @@ Relevé dans le code de `main` le 2026-11-01. Si ce document et le code se contr
 - Demandes d'adhésion à valider par un admin.
 - Accès à durée limitée (par exemple un prestataire pour 30 jours), qui s'arrête tout seul.
 - Annuaire des membres : recherche, filtres, actions groupées, export CSV.
-- Fiche membre : profil, travail en cours, agenda, statistiques.
+- Fiche membre : profil, travail en cours, contribution, agenda (selon les droits).
 - Assistant de départ : transmet les tâches, les responsabilités et les résultats clés de la personne qui s'en va, pour que rien ne reste orphelin.
 - Suspension d'un accès sans retirer la personne.
 - Transfert de propriété de l'organisation.
@@ -33,7 +33,7 @@ Relevé dans le code de `main` le 2026-11-01. Si ce document et le code se contr
 - Autant d'équipes que nécessaire. Une personne peut faire partie de plusieurs équipes.
 - Une page par équipe : responsable, couleur, description, projets, résultats clés, charge de chaque membre.
 - Charge de travail par membre (tâches ouvertes, retards), avec réassignation par glisser-déposer.
-- Événements d'équipe : une réunion planifiée arrive dans l'agenda de chaque membre.
+- Événements d'équipe : une réunion planifiée arrive dans l'agenda de chaque membre, avec recherche d'un créneau libre pour tous.
 - Cloisonnement : deux équipes ne voient pas le travail l'une de l'autre, et cette règle est appliquée par la base de données.
 - Supprimer une équipe oblige à transférer ses projets et ses OKR : rien ne devient visible par toute l'entreprise par accident.
 
@@ -51,21 +51,21 @@ Relevé dans le code de `main` le 2026-11-01. Si ce document et le code se contr
 
 ## Projets
 
-- Vue liste, kanban, planning (timeline) et portefeuille (statut, responsable et avancement de tous les projets).
+- Trois vues : liste, planning (frise, avec les tâches qui retardent la fin) et portefeuille (santé, retards, prochaine échéance, date de fin, responsable et avancement de tous les projets).
 - Audience au choix : une équipe ou toute l'entreprise. Un changement d'audience est confirmé à l'écran avec le nom de la nouvelle audience.
 - Membres d'un projet et rôles par projet.
-- Dépendances entre projets : le portefeuille affiche « bloqué par ».
-- Santé d'un projet (en bonne voie, à risque…).
-- Modèles de projet et duplication d'un projet avec ses tâches.
-- Statuts personnalisés par projet (vos propres colonnes).
-- Chat de projet.
+- Dépendances entre projets : un projet peut en attendre un autre.
+- Santé d'un projet : dans les temps, à risque, en difficulté.
+- Conversation de projet : un fil par projet.
 - Suivre un projet pour en recevoir les nouvelles.
 - Archivage (réversible).
 - Catégories d'entreprise hiérarchiques (sous-catégories).
 
 ## Tâches
 
-- Toutes les tâches d'équipe de son périmètre réunies dans un seul tableau.
+- Toutes les tâches d'équipe de son périmètre au même endroit, rangées par échéance, retards en tête ; vue Liste ou Tableau (une colonne par statut ou par personne).
+- Filtres Toutes, Mes tâches et En retard, puis par personne et par équipe.
+- Santé d'une tâche : dans les temps, à risque, en difficulté.
 - Cinq statuts : à faire, en cours, en relecture, bloquée, terminée.
 - Validation : une tâche en relecture est validée ou renvoyée d'un clic, avec un validateur désigné.
 - Plusieurs assignés par tâche, sous-tâches assignées chacune à quelqu'un.
@@ -89,10 +89,9 @@ Relevé dans le code de `main` le 2026-11-01. Si ce document et le code se contr
 
 ## Pilotage et statistiques
 
-- Aperçu : page d'accueil faite de widgets que chacun dispose à sa façon (mes tâches, échéances, revues à faire, activité de l'équipe…).
-- Statistiques par équipe ou pour toute l'entreprise, avec comparaison entre deux périodes.
-- Rapports d'activité calculés chaque nuit : tâches terminées, projets et OKR qui ont avancé, événements tenus, détail par personne. Par jour, semaine ou mois. Exportables en PDF.
-- Revue hebdomadaire.
+- Aperçu : en tête, « À décider » (tâches à valider ou à refuser, mentions, demandes d'adhésion), traité sans quitter l'écran ; en dessous, des widgets que chacun dispose à sa façon (mes tâches, projets, échéances, activité de l'équipe…).
+- Page d'équipe : tâches ouvertes, retards et charge de chaque membre.
+- Rapports d'activité calculés chaque nuit : tâches terminées, projets et OKR qui ont avancé, événements tenus, détail par personne, et ce qui bloque (tâches bloquées ou en attente de validation, avec leur ancienneté). Par jour, semaine, mois ou période libre. Exportables en PDF.
 - Fil d'activité de l'équipe.
 - Recherche globale (Ctrl K) : projets, tâches, objectifs, personnes, en ne montrant que ce que l'on a le droit de voir.
 
@@ -100,21 +99,19 @@ Relevé dans le code de `main` le 2026-11-01. Si ce document et le code se contr
 
 - Boîte de réception et cloche de notifications.
 - Réglage type par type : dans l'application ou par e-mail.
-- Résumé quotidien par e-mail de ce qui n'a pas été lu.
+- Résumé quotidien par e-mail de ce qui n'a pas été lu, à activer (éteint par défaut).
 
-## Automatisations et intégrations
+## Exports et import
 
-- Automatisations : « quand une tâche est créée ou change de statut, alors assigner, changer la priorité, changer le statut, ou prévenir quelqu'un ».
-- Envoi vers Slack, ou vers votre propre service (webhooks JSON signés). Sans e-mail ni description dans ce qui est envoyé.
-- Export CSV complet : projets, tâches, objectifs, équipes, membres.
+- Export CSV des tâches, de l'annuaire des membres et du journal d'audit.
+- Import de tâches depuis Paramètres.
 
 ## Sécurité et gouvernance
 
 - Règles d'accès appliquées dans la base de données : une requête modifiée à la main ne permet pas de les contourner.
-- Vie privée : les tâches, habitudes et agenda personnels d'un membre ne sont jamais visibles par l'entreprise.
+- Vie privée : les tâches, habitudes et événements de l'espace personnel d'un membre restent privés. Les événements posés depuis l'espace entreprise sont visibles des administrateurs.
 - Journal d'audit : chaque action de gouvernance (membres, équipes, projets, droits) est enregistrée et conservée un an, consultable et exportable par les admins.
-- Domaines vérifiés (par DNS), avec la possibilité de n'accepter que des invitations à ces adresses.
-- Double authentification, activée par chaque personne pour son propre compte.
+- Domaines vérifiés (par DNS), avec la possibilité de refuser les invitations vers une autre adresse (le code d'accès reste ouvert, sur validation).
 - Données non revendues, suppression de compte réelle, hébergement chez Supabase, conformité RGPD documentée.
 - Suppression de l'organisation et départs gérés en libre-service, sans passer par le support.
 
@@ -140,12 +137,25 @@ Prix TTC par mois, par organisation (et non par personne) :
 - Paiement annuel : 25 % de remise.
 - Toutes les fonctionnalités sont incluses dans tous les paliers, y compris le gratuit.
 - Paiement par Stripe, factures et historique dans l'application, contact de facturation modifiable.
-- Au-delà de son palier, on ne peut plus inviter tant que le palier n'est pas relevé. Aucun membre n'est jamais retiré, et rien n'est perdu si l'on redescend de palier.
+- Changement de palier en libre-service depuis le portail Stripe : une montée est facturée tout de suite au prorata du temps restant, une descente s'applique immédiatement et crédite le compte.
+- Au palier plein, on ne peut plus inviter tant que le palier n'est pas relevé.
+- Si l'on redescend à un palier plus petit que l'effectif (ou si l'abonnement tombe), aucun membre n'est retiré et rien n'est perdu, mais l'espace entreprise est **en pause** : tâches, projets, OKR et équipes sont fermés tant qu'il y a des membres en trop. Les administrateurs gardent Membres et Paramètres pour en retirer, le propriétaire peut remonter de palier.
 - Droit de rétractation de 14 jours. Résiliation à tout moment, sans remboursement de la période en cours.
+
+## Nouveautés prêtes, pas encore en ligne
+
+Développées et visibles en démo de développement, mais absentes de thecosmo.app au 2026-12-23. **Ne pas les montrer ni les promettre tant que la mise en ligne n'a pas eu lieu.** Cela vaut aussi pour les écrans réorganisés décrits plus haut (Aperçu « À décider », barre unique, nouvelles fenêtres).
+
+- Un seul système de rôles : un rôle par personne (Administrateur, Membre ou un rôle de l'organisation).
+- Dépendances entre tâches de projets différents.
+- Liens (adresses web) sur les projets et les tâches.
+- Absences des membres et relais de leur travail.
+- Santé des objectifs, historique de la santé des projets et messages non lus.
 
 ## À ne pas promettre
 
 - Le SSO, le SAML et le SCIM n'existent pas.
 - Il n'y a plus de grade « manager » : tout passe par les rôles personnalisés. Encadrer quelqu'un ne donne aucun droit sur son travail.
-- L'organigramme est masqué en ce moment, même si la page d'accueil entreprise en parle encore.
-- La page d'accueil annonce « treize droits ». Le bon chiffre est 14.
+- L'organigramme est masqué : ne pas le présenter.
+- Masqués, donc non disponibles : automatisations, Slack et webhooks, duplication de projet, modèles de projet, statuts personnalisés, section Statistiques et revue hebdomadaire.
+- Pas d'assistant de démarrage ni de double authentification pour les comptes clients.

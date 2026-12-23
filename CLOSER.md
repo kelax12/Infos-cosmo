@@ -1,6 +1,6 @@
 # Profil closer : alternative à l'affiliateur
 
-Proposition du 2026-11-01. **À valider** : les valeurs marquées ⚙️ sont des choix par défaut, réglables par l'admin comme ceux de l'affiliateur.
+Proposition du 2026-11-01, faits recalés le 2026-12-23. **Pas encore développée** (aucun type « closer » dans le produit). **À valider** : les valeurs marquées ⚙️ sont des choix par défaut, réglables par l'admin comme ceux de l'affiliateur.
 
 Ce document complète `AFFILIATION.md`. Tout ce qui n'est pas redéfini ici (calcul de la base, remboursements, versements manuels, accès par code) reste identique.
 
@@ -20,7 +20,7 @@ Ce document complète `AFFILIATION.md`. Tout ce qui n'est pas redéfini ici (cal
 
 ## Règles de rémunération
 
-- **Base** : identique à l'affiliateur : `payé HT − 25,6 % du payé − frais Stripe estimés`.
+- **Base** : identique à l'affiliateur : `payé HT − 12,8 % du payé − frais Stripe estimés`.
 - **Commission** : `base × 50 %` sur chaque paiement reçu **pendant les 12 mois** qui suivent le premier paiement du client. Un annuel payé d'avance est commissionné en une fois, au paiement, pour les 12 mois.
 - **Après 12 mois** : plus de commission. Le client reste rattaché au closer (historique, statistiques), mais ne lui rapporte plus rien.
 - **Retenue** : une commission devient versable **30 jours** après le paiement.
@@ -29,10 +29,10 @@ Ce document complète `AFFILIATION.md`. Tout ce qui n'est pas redéfini ici (cal
 - **Prime de signature** (optionnelle) : montant fixe par organisation signée, enregistré à la main par l'admin, soumis à la même retenue de 30 jours. Elle est annulée si le client se rétracte.
 - **Taux figés par ligne** : un changement de réglage ne recalcule pas le passé.
 
-**Exemple** : une organisation paie 49 €/mois.
-- Base = 49 − 12,54 − 0,99 = 35,47 € → commission **17,74 €/mois**.
-- Sur 12 mois : **212,88 €**, puis plus rien.
-- En annuel payé d'avance (490 €) : base = 490 − 125,44 − 7,60 = 356,96 € → **178,48 €** en une fois.
+**Exemple** : une organisation paie 70 €/mois (6 à 10 membres).
+- Base = 70 − 8,96 − 1,30 = 59,74 € → commission **29,87 €/mois**.
+- Sur 12 mois : **358,44 €**, puis plus rien.
+- En annuel payé d'avance (630 €) : base = 630 − 80,64 − 9,70 = 539,66 € → **269,83 €** en une fois.
 
 ## Attribution
 
@@ -77,7 +77,7 @@ Tâches, habitudes, agenda, objectifs (OKR), statistiques et partage : tout est 
 
 - Le prix couvre **toute l'organisation** : projets, équipes et objectifs illimités. Aucun module à débloquer, aucun devis.
 - **Toutes les fonctionnalités sont incluses dans tous les paliers**, gratuit compris. On paie pour le nombre de personnes, pas pour des options.
-- Chaque membre garde **son espace personnel**, avec son compte habituel. Ses tâches et habitudes personnelles ne sont jamais visibles par son manager.
+- Chaque membre garde **son espace personnel**, avec son compte habituel. Ses tâches et habitudes personnelles ne sont jamais visibles par l'entreprise.
 
 ### Questions fréquentes des clients
 
@@ -98,13 +98,13 @@ Oui, un reçu est envoyé par email à chaque paiement. Pour toute demande parti
 Quand l'organisation atteint la limite de son palier, elle ne peut plus inviter de nouveau membre tant qu'elle n'est pas passée au palier suivant. **Personne n'est jamais retiré** en attendant.
 
 **« Et si notre équipe diminue ? »**
-Le forfait peut redescendre au palier correspondant. Rien n'est perdu.
+Le forfait peut redescendre au palier correspondant : la descente s'applique tout de suite et crédite le compte. Si l'effectif reste au-dessus du palier choisi (ou si l'abonnement tombe), aucun membre n'est retiré et rien n'est perdu, mais l'espace entreprise est **en pause** tant qu'il y a des membres en trop : les administrateurs gardent Membres et Paramètres, le propriétaire peut remonter de palier.
 
 **« Peut-on essayer avant de payer ? »**
 Oui : jusqu'à 5 membres, c'est gratuit et complet, sans carte bancaire. Pour une équipe plus grande, on peut commencer à 5 pour tester, puis passer au palier payant.
 
 **« Comment résilier ? »**
-Depuis la page **Facturation** de l'organisation, en quelques clics, sans appeler personne. L'accès continue jusqu'à la fin de la période déjà payée, puis l'organisation repasse en gratuit (5 membres). **Aucune donnée n'est supprimée** par la résiliation.
+Depuis la page **Facturation** de l'organisation, en quelques clics, sans appeler personne. L'accès continue jusqu'à la fin de la période déjà payée, puis l'organisation repasse en gratuit (5 membres) ; au-delà de 5 membres, l'espace entreprise est en pause tant qu'il y en a en trop. **Aucune donnée n'est supprimée** par la résiliation.
 
 **« Peut-on être remboursé ? »**
 - **Particulier, ou très petite entreprise (5 salariés ou moins) qui achète hors de son métier** : 14 jours pour changer d'avis après la souscription, avec le bouton « Se rétracter » de la page Facturation. On lui rembourse la part de la période qu'il n'a pas utilisée, sous 14 jours, sur la même carte.
@@ -131,7 +131,7 @@ contact@thecosmo.app. Si un paiement échoue, l'abonnement passe en « paiement 
 
 ### Ce que le closer doit savoir sur sa propre rémunération
 
-- Il touche **50 % de ce qui reste** du paiement du client, après avoir retiré 25,6 % du montant et les frais du prestataire de paiement (environ 1,5 % + 0,25 €).
+- Il touche **50 % de ce qui reste** du paiement du client, après avoir retiré 12,8 % du montant et les frais du prestataire de paiement (environ 1,5 % + 0,25 €).
 - Pendant les **12 premiers mois** de paiements de chaque client qu'il a amené. Ensuite, plus rien sur ce client.
 - Une commission devient versable **30 jours** après le paiement du client.
 - Si le client est **remboursé**, la commission correspondante est retirée, même si elle a déjà été versée. Elle est alors déduite des commissions suivantes.
@@ -141,10 +141,10 @@ contact@thecosmo.app. Si un paiement échoue, l'abonnement passe en « paiement 
 
 | Le client choisit | Le closer touche |
 |---|---|
-| 6 à 10 membres, mensuel (70 €) | 25,39 € par mois pendant 12 mois, soit 304,68 € |
-| 6 à 10 membres, annuel (630 €) | 229,51 € en une fois |
-| 11 à 20 membres, mensuel (150 €) | 54,55 € par mois, soit 654,60 € sur 12 mois |
-| 21 à 50 membres, annuel (3 150 €) | 1 148,05 € en une fois |
+| 6 à 10 membres, mensuel (70 €) | 29,87 € par mois pendant 12 mois, soit 358,44 € |
+| 6 à 10 membres, annuel (630 €) | 269,83 € en une fois |
+| 11 à 20 membres, mensuel (150 €) | 64,15 € par mois, soit 769,80 € sur 12 mois |
+| 21 à 50 membres, annuel (3 150 €) | 1 349,65 € en une fois |
 
 Les versements se font par virement. Le closer envoie une facture à COSMO pour chaque versement.
 
